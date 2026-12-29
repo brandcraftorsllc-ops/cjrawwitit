@@ -51,6 +51,10 @@ installed, so a class that is not in that file has to be added there first.
 
 To add a photo, put `name-320.webp`, `name-640.webp` and so on (width in pixels) in `public/images/` and describe it in `src/data/images.json`.
 
+## Differences from the original
+
+`/shop` and `/drops` are extra pages. On the original those menu items scroll to homepage sections.
+
 ## Not connected
 
 - **Payments:** checkout is a demo, as on the original. Apple Pay, Cash App Pay and the card fields do nothing.

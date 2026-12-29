@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router';
-import ProductCard from '../components/ProductCard.jsx';
+import ProductGrid from '../components/ProductGrid.jsx';
 import TapeLabel from '../components/TapeLabel.jsx';
 import { X } from '../components/icons.jsx';
 import { CATEGORIES, PRODUCTS } from '../data/products.js';
@@ -46,11 +46,7 @@ export default function LatestDrop() {
             </p>
           </div>
         </div>
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-          {products.map((product, index) => (
-            <ProductCard key={product.id} product={product} wide={index === 0 && !cat} />
-          ))}
-        </div>
+        <ProductGrid products={products} featureFirst={!cat} />
         <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.16em] text-raw/45">
           Placeholder product names and photos — final lineup drops with the client&apos;s real pieces.
         </p>

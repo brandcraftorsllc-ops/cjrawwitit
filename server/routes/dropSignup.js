@@ -21,7 +21,7 @@ export async function sendSignupEmail({ email, phone }, env = process.env) {
     to: env.MAIL_TO,
     replyTo: email,
     subject: 'New drop alert signup',
-    text: `Email: ${email}\nPhone: ${phone || 'not given'}\nSource: homepage`,
+    text: `Email: ${email}\nPhone: ${phone || 'not given'}\nSource: drop alerts form`,
   });
 }
 

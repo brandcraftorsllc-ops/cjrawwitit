@@ -2,7 +2,7 @@ const DEFAULT_TITLE = 'Rawwitit Dezignz n Werrz | Austin Streetwear Brand';
 const DEFAULT_DESCRIPTION =
   'RAWWITIT Dezignz n Werrz is an independent streetwear brand in Austin, TX. Heavyweight graphic tees, boxy hoodies and matching sets, made raw.';
 
-// Titles and descriptions are the reference site's own.
+// Titles and descriptions are the reference site's own, except /shop and /drops, which it does not have.
 export const seoRoutes = {
   '/': {
     title: DEFAULT_TITLE,
@@ -11,6 +11,18 @@ export const seoRoutes = {
     keywords:
       'Austin streetwear brand, streetwear hoodies Austin TX, independent streetwear brand Texas, graphic tees Austin',
     ogDescription: 'Raw with it. Heavyweight streetwear designed in Austin, Texas.',
+  },
+  '/shop': {
+    crumb: 'Shop',
+    title: 'Shop Tees, Hoodies & Sets | RAWWITIT',
+    description:
+      'Shop RAWWITIT Dezignz n Werrz: heavyweight graphic tees, boxy hoodies, matching sets, hats and accessories. Ships from Austin, TX.',
+  },
+  '/drops': {
+    crumb: 'Drops',
+    title: 'Drop 001: Night Shift | RAWWITIT',
+    description:
+      'Drop 001 from RAWWITIT Dezignz n Werrz: heavyweight tees, hoodies and sets in small runs out of Austin, Texas. Get alerts for the next drop.',
   },
   '/lookbook': {
     crumb: 'Lookbook',

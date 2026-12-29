@@ -1,13 +1,13 @@
 import { Link } from 'react-router';
 import { Instagram, Mail, Music, Phone } from './icons.jsx';
 import { EMAIL, EMAIL_HREF, INSTAGRAM_URL, PHONE, PHONE_HREF, TIKTOK_URL } from '../data/site.js';
-import { useJumpTo } from '../hooks/useJumpTo.js';
 
 const SHOP_LINKS = [
-  { label: 'Tees', to: '/?cat=tees' },
-  { label: 'Hoodies', to: '/?cat=hoodies' },
-  { label: 'Sets', to: '/?cat=sets' },
-  { label: 'Hats & Accessories', to: '/?cat=hats' },
+  { label: 'The Latest Drop', to: '/drops' },
+  { label: 'Tees', to: '/shop?cat=tees' },
+  { label: 'Hoodies', to: '/shop?cat=hoodies' },
+  { label: 'Sets', to: '/shop?cat=sets' },
+  { label: 'Hats & Accessories', to: '/shop?cat=hats' },
 ];
 const HELP_LINKS = [
   { label: 'Shipping & Returns', to: '/help' },
@@ -36,7 +36,6 @@ function FooterLinks({ links }) {
 }
 
 export default function Footer() {
-  const jumpTo = useJumpTo();
   return (
     <footer className="grain relative overflow-hidden border-t-2 border-white/10 bg-raw pb-10">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6">
@@ -44,11 +43,6 @@ export default function Footer() {
           <div>
             <FooterHeading>Shop</FooterHeading>
             <ul className={listClass}>
-              <li>
-                <button type="button" onClick={() => jumpTo('shop')} className="hover:text-bone">
-                  The Latest Drop
-                </button>
-              </li>
               <FooterLinks links={SHOP_LINKS} />
             </ul>
           </div>

@@ -11,10 +11,9 @@ export const EXPRESS_SHIPPING = 18;
 
 export const ANNOUNCEMENT = 'NEW DROP LIVE ✦ FREE SHIPPING OVER $100 ✦ MADE IN AUSTIN, TX ✦ RAW WITH IT ✦ ';
 
-// `jump` entries scroll to a homepage section, `to` entries are pages.
 export const NAV = [
-  { label: 'Shop', jump: 'shop' },
-  { label: 'Drops', jump: 'drops' },
+  { label: 'Shop', to: '/shop' },
+  { label: 'Drops', to: '/drops' },
   { label: 'Lookbook', to: '/lookbook' },
   { label: 'Fit Guide', to: '/fit-guide' },
   { label: 'About', to: '/about' },

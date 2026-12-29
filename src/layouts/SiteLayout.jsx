@@ -11,10 +11,14 @@ import { useSeo } from '../hooks/useSeo.js';
 
 // Checkout pages drop the marquee, footer and mobile bar.
 const FOCUSED_PATHS = ['/checkout', '/order-confirmed'];
+// These pages already list the products, so the "Shop the drop" bar is not needed.
+const PRODUCT_PATHS = ['/shop', '/drops'];
 
 export default function SiteLayout() {
   const { pathname } = useLocation();
-  const focused = FOCUSED_PATHS.includes(pathname.replace(/\/+$/, ''));
+  const path = pathname.replace(/\/+$/, '');
+  const focused = FOCUSED_PATHS.includes(path);
+  const showShopBar = !focused && !PRODUCT_PATHS.includes(path);
   useSeo();
   usePendingJump();
 
@@ -28,7 +32,7 @@ export default function SiteLayout() {
             <Outlet />
           </main>
           {!focused && <Footer />}
-          {!focused && <MobileShopBar />}
+          {showShopBar && <MobileShopBar />}
           <CartDrawer />
         </div>
       </QuickViewProvider>

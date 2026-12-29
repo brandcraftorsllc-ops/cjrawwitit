@@ -6,14 +6,12 @@ import SearchDialog from './SearchDialog.jsx';
 import { Menu, Search, ShoppingBag, User } from './icons.jsx';
 import { NAV } from '../data/site.js';
 import { useCart } from '../hooks/useCart.jsx';
-import { useJumpTo } from '../hooks/useJumpTo.js';
 
 const navClass =
   'font-heading text-sm uppercase tracking-[0.14em] text-bone/85 transition-colors hover:text-hazard';
 
 export default function Header() {
   const { count, openCart } = useCart();
-  const jumpTo = useJumpTo();
   const [panel, setPanel] = useState(null); // 'menu' | 'search' | 'account'
   const close = useCallback(() => setPanel(null), []);
 
@@ -36,17 +34,11 @@ export default function Header() {
         </div>
 
         <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
-          {NAV.map((item) =>
-            item.to ? (
-              <Link key={item.label} to={item.to} className={navClass}>
-                {item.label}
-              </Link>
-            ) : (
-              <button key={item.label} type="button" onClick={() => jumpTo(item.jump)} className={navClass}>
-                {item.label}
-              </button>
-            ),
-          )}
+          {NAV.map((item) => (
+            <Link key={item.label} to={item.to} className={navClass}>
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
         <div className="flex items-center">
